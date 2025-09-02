@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+    --bg-dark: hsl(0, 0%, 0%);
+    --bg: hsl(0, 0%, 5%);
+    --bg-light: hsl(0, 0%, 10%);
+    --text: hsl(0, 0%, 95%);
+    --text-muted: hsl(0, 0%, 70%);
+}
+
+* {
+    margin: 0; padding: 0;
+    border: none; outline: none;
+    font-family: "Montserrat";
+}
+
+html, body {
+    width: 100vw; height: 100%;
+}
+
+body.light {
+    --bg-dark: hsl(0, 0%, 90%);
+    --bg: hsl(0, 0%, 95%);
+    --bg-light: hsl(0, 0%, 100%);
+    --text: hsl(0, 0%, 5%);
+    --text-muted: hsl(0, 0%, 30%);
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-dark);
+    transition: background .2s;
+}
+
+.container {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: clamp(200px, 35vh, 400px);
+    width: clamp(300px, 30vw, 400px);
+    border-radius: 1vw;
+    background-color: var(--bg);
+    transition: background .2s;
+}
+
+#theme-btn {
+    position: absolute;
+    top: 5%;
+    right: 5%;
+    height: clamp(20px, 3vh, 100px);
+    width: clamp(20px, 3vh, 100px);
+    cursor: pointer;
+    transition: background .1s, transform .3s;
+}
+
+#theme-btn:hover {
+    transform: scale(1.1) rotate(-10deg);
+}
+
+#theme-btn:active {
+    transform: scale(.9) rotate(-20deg);
+}
+
+#theme-btn.light:hover {
+    transform: scale(1.1) rotate(10deg);
+}
+
+#theme-btn.light:active {
+    transform: scale(.9) rotate(20deg);
+}
+
+#theme-sun, #theme-rays, #theme-moon {
+    transform-origin: center;
+    fill: var(--text-muted);
+    transition: opacity .3s, background .1s, transform .3s ease-in-out;
+}
+
+#theme-btn.light #theme-rays {
+    transform: rotate(270deg) scale(0);
+}
+
+#theme-moon {
+    transform: rotate(-270deg);
+}
+
+#theme-btn.light #theme-moon {
+    transform: rotate(0);
+}
+
+#theme-btn.light #theme-sun {
+    transform: scale(0);
+    opacity: 0;
+}
+
+form {
+    position: absolute;
+    display: flex;
+    height: 100%;
+    width: 100%;
+    padding: 5%;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: center;
+    transition: color .2s, transform .5s ease-in-out;
+}
+
+#registration-form {
+    transform: translateY(100%);
+}
+
+.activate-login #login-form {
+    transform: translateY(0);
+}
+
+.activate-login #registration-form {
+    transform: translateY(-100%);
+}
+
+.activate-registration #login-form {
+    transform: translateY(-100%);
+}
+
+.activate-registration #registration-form {
+    transform: translateY(0);
+}
+
+
+.title {
+    color: var(--text);
+    margin-bottom: 3vh;
+    font-size: clamp(16px, 3vw, 32px);
+}
+
+.form-inputs {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    align-items: center;
+
+    gap: .7vh;
+}
+
+input {
+    padding: 0 1vw 0 1vw;
+    height: clamp(20px, 4vh, 60px);
+    width: clamp(100px, 50%, 200px);
+    border-radius: .5vw;
+    background-color: hsl(0, 0%, 0%, 0%);
+    color: var(--text);
+    transition: background .2s, transform .05s;
+}
+
+input:hover {
+    background: var(--bg-light);
+    transform: scale(1.05);
+}
+
+input:focus {
+    background: var(--bg-light);
+    transform: scale(1.1);
+}
+
+.form-btns {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    align-items: center;
+    justify-content: end;
+    gap: 20%;
+    margin-top: auto;
+}
+
+button {
+    padding: .5vh;
+    padding: .7vh;
+    border-radius: .5vw;
+    background-color: hsl(0, 0%, 0%, 0%);
+    color: var(--text-muted);
+    transition: background .2s, transform .05s;
+}
+
+button:hover {
+    cursor: pointer;
+    background-color: var(--bg-light);
+    transform: scale(1.1) rotate(-1deg);
+}
+
+button:active {
+    transform: scale(1) rotate(1deg);
+}

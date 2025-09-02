@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="auth.css">
+    <title>Auth</title>
+    <style id="loadStyles">
+        * {
+            transition: none !important;
+        }
+    </style>
+</head>
+<body>    
+    <div class="container" id="container">        
+        <form id="registration-form" action="/registration" method="POST">
+            <span class="title">registration</span>
+            <div class="form-inputs">
+                <input id="registration-email" name="email" type="email" placeholder="email">
+                <input id="registration-password" name="password" type="password" placeholder="password">
+                <input id="registration-submit-password" name="submit-password" type="password" placeholder="submit password">
+            </div>
+            <div class="form-btns">
+                <button type="submit">sign up</button>
+                <button id="to-login" type="button">Already registered?</button>
+            </div>
+        </form>
+
+        <form id="login-form" action="/login" method="POST">
+            <span class="title">login</span>
+            <div class="form-inputs">
+                <input id="login-emain" name="email" type="email" placeholder="email">
+                <input id="login-password" name="password" type="password" placeholder="password">
+            </div>
+            <div class="form-btns">
+                <button type="submit">sign in</button>
+                <button id="to-registration" type="button">Not registered?</button>
+            </div>
+        </form>
+
+        <svg id="theme-btn" width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g clip-path="url(#clip0_1_2)">
+                <path id="theme-rays" d="M50.5 85C51.8807 85 53 86.1193 53 87.5V97.5C53 98.8807 51.8807 100 50.5 100C49.1193 100 48 98.8807 48 97.5V87.5C48 86.1193 49.1193 85 50.5 85ZM21.3037 75.2324C22.28 74.2562 23.8626 74.2561 24.8389 75.2324C25.815 76.2087 25.815 77.7913 24.8389 78.7676L17.7676 85.8389C16.7913 86.815 15.2087 86.815 14.2324 85.8389C13.2561 84.8626 13.2562 83.28 14.2324 82.3037L21.3037 75.2324ZM74.7676 75.2324C75.7439 74.2561 77.3274 74.2561 78.3037 75.2324L85.374 82.3037C86.3503 83.28 86.3503 84.8626 85.374 85.8389C84.3977 86.815 82.8151 86.8151 81.8389 85.8389L74.7676 78.7676C73.7915 77.7913 73.7915 76.2087 74.7676 75.2324ZM12.5 48C13.8807 48 15 49.1193 15 50.5C15 51.8807 13.8807 53 12.5 53H2.5C1.11929 53 0 51.8807 0 50.5C0 49.1193 1.11929 48 2.5 48H12.5ZM97.5 48C98.8807 48 100 49.1193 100 50.5C100 51.8807 98.8807 53 97.5 53H87.5C86.1193 53 85 51.8807 85 50.5C85 49.1193 86.1193 48 87.5 48H97.5ZM13.7676 14.2324C14.7439 13.2561 16.3274 13.2561 17.3037 14.2324L24.374 21.3037C25.3503 22.28 25.3503 23.8626 24.374 24.8389C23.3977 25.815 21.8151 25.8151 20.8389 24.8389L13.7676 17.7676C12.7915 16.7913 12.7915 15.2087 13.7676 14.2324ZM82.3037 14.2324C83.28 13.2562 84.8626 13.2561 85.8389 14.2324C86.815 15.2087 86.815 16.7913 85.8389 17.7676L78.7676 24.8389C77.7913 25.815 76.2087 25.815 75.2324 24.8389C74.2561 23.8626 74.2562 22.28 75.2324 21.3037L82.3037 14.2324ZM50.5 0C51.8807 0 53 1.11929 53 2.5V12.5C53 13.8807 51.8807 15 50.5 15C49.1193 15 48 13.8807 48 12.5V2.5C48 1.11929 49.1193 0 50.5 0Z" fill="black"/>
+                <path id="theme-moon" d="M50 25C55.749 25 61.0446 26.9408 65.2677 30.2027C66.0302 30.7916 65.4634 32 64.5 32V32C54.8351 32.0001 47 39.8351 47 49.5C47 59.1649 54.8351 66.9999 64.5 67C64.8834 67 65.2639 66.9876 65.6412 66.9632C66.6207 66.8999 67.2809 68.09 66.5454 68.74C62.1373 72.6353 56.3451 75 50 75C36.193 74.9999 25 63.8071 25 50C25 36.1929 36.193 25.0001 50 25Z" fill="black"/>
+                <circle id="theme-sun" cx="50" cy="50" r="25" fill="black"/>
+            </g>
+        </svg>
+    </div>
+
+    <script>
+        if (localStorage.getItem("theme") == "true") {
+            document.body.classList.toggle("light");
+            document.getElementById("theme-btn").classList.toggle("light");
+        }
+
+        window.addEventListener("load", () => {
+            document.getElementById("loadStyles").remove();
+        })
+    </script>
+
+    <script async src="script.js"></script>
+</body>
+</html>
